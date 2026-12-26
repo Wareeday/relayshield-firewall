@@ -20,6 +20,20 @@ Keep a Changelog. Dates are UTC.
 
 - Delegated Verification receipts live, 2026-12-16: production `POST /v1/delegation/receipt` issues a signed, hash-only receipt binding merchant, ceiling, item class, expiry, and tool identity/version/manifest hash, with sequence and hash-chain fields. Included in the Firewall + Verifiers bundle, $0.10 pay-as-you-go standalone. SCITT-aligned fields, not SCITT compliant. Canonical: https://blog.relayshield.net/2026-12-16-delegated-verification-receipts-live
 
+## 0.3.0 (relayshield-screen) - 2026-12-25
+
+### Added
+
+- Skill permission fingerprinting in relayshield-screen. It records shell commands, network hosts, credential paths, environment variables, and installs, including inline installs in prose, and reports permission escalation when a later version asks for more than the pinned fingerprint allowed. Prose only changes do not escalate. Unknown is never called safe.
+- relayshield-screen 0.3.0 on PyPI: https://pypi.org/project/relayshield-screen/0.3.0/
+- RelayShield Screen CI v1.0.0 on GitHub Marketplace, free Action screening links, wallets, packages, and MCP servers in CI.
+- Offline stub example in examples/offline-stub, deterministic fake screening with no network, key, or metered data.
+- CycloneDX SBOM for this release in sbom/sbom-relayshield-screen-0.3.0.cdx.json, also attached to the GitHub release.
+
+### Notes
+
+- 77 tests passed before the PyPI publish. Twine check passed for wheel and source distribution.
+
 ## 0.2.0 - 2026-12-13
 
 ### Added
