@@ -129,10 +129,13 @@ Run it in CI with the GitHub Action. It screens an MCP server on every pull requ
 ```yaml
 - name: Screen the MCP server
   uses: relayshield/relayshield-screen-action@v1
+
   with:
     target: "https://example-mcp-server.com/mcp"
     type: "mcp-server"
 ```
+
+Also available on GitHub Marketplace as RelayShield Screen CI. For a copy-paste starting point that runs offline, see examples/offline-stub.
 
 The Python CLI and the Action live in `relayshield-screen/`. The Node package lives in `relayshield-screen-js/`.
 
