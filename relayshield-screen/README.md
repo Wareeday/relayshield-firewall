@@ -4,6 +4,8 @@ Screen an MCP server, URL, wallet, or email against RelayShield live threat inte
 
 This tool screens and reports. It does not block, quarantine, or enforce anything. The hosted RelayShield Firewall is what enforces.
 
+Source, issues, and the free GitHub Action: https://github.com/relayshield/relayshield-firewall
+
 ## Install
 
 ```bash
@@ -164,13 +166,26 @@ relayshield-screen https://www.google.com --json
 {"target": "https://www.google.com", "type": "url", "tool": "check_link", "endpoint": "https://relayshieldadmin-relayshield-free-mcp.hf.space/mcp", "verdict": "pass", "label": "unknown", "detail": "[UNKNOWN] https://www.google.com\nSignals: IOC corpus=False | threat feeds=False | domain age=10667d\n..."}
 ```
 
+## Fingerprint a skill before it updates itself
+
+A skill you reviewed last month is not the skill running today if its publisher pushed a new version that asks for more. `relayshield-screen skill-fingerprint` records what a skill asks for at the commit you approved: shell commands including inline backticked installs, network hosts, credential paths, environment variables, and install steps. Run it again after an update and it exits 1 only when permissions escalated. Prose-only changes pass. A check that did not run exits 2, so CI can fail closed.
+
+```bash
+relayshield-screen skill-fingerprint ./my-skill --write-lock --commit <pinned-commit>
+relayshield-screen skill-fingerprint ./my-skill
+```
+
+We ran it on our own skill first. Version 1 missed two inline unpinned installs in our own listing, we fixed that, and the checker now names them. Local, free, no account, no API key. Hosted drift monitoring across many skills is part of the Firewall plus Agent Verifiers bundle.
+
 ## Use it in CI
+
+Also available on GitHub Marketplace as RelayShield Screen CI.
 
 The GitHub Action runs this CLI as a CI step. See `action.yml` in this repo. Example workflow:
 
 ```yaml
 - name: Screen the MCP server
-  uses: relayshield/relayshield-firewall/relayshield-screen@v0.1.0
+  uses: relayshield/relayshield-screen-action@v1
   with:
     target: "https://example-mcp-server.com/mcp"
     type: "mcp-server"
