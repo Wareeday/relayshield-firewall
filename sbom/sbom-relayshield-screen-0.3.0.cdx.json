@@ -1,1 +1,112 @@
-{"$schema":"http://cyclonedx.org/schema/bom-1.7.schema.json","bomFormat":"CycloneDX","specVersion":"1.7","serialNumber":"urn:uuid:cee4189f-2f09-4d42-96ad-de18e1be8614","version":1,"metadata":{"timestamp":"2026-12-26T15:12:55-05:00","tools":{"components":[{"type":"application","author":"anchore","name":"syft","version":"1.58.0"}]},"component":{"bom-ref":"1787c6c4f3d4f97c","type":"file","name":"relayshield-screen","version":"0.3.0"}}}
+{
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.5",
+  "serialNumber": "urn:uuid:c0010f20-c3fa-40ea-bf1c-0424f9081f6e",
+  "version": 1,
+  "metadata": {
+    "timestamp": "2026-12-27T18:22:58Z",
+    "tools": [
+      {
+        "vendor": "RelayShield",
+        "name": "make_sbom_2026_12_27_1008.py",
+        "version": "1.0"
+      }
+    ],
+    "component": {
+      "type": "library",
+      "bom-ref": "pkg:pypi/relayshield-screen@0.3.0",
+      "name": "relayshield-screen",
+      "version": "0.3.0",
+      "purl": "pkg:pypi/relayshield-screen@0.3.0",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "website",
+          "url": "https://github.com/relayshield/relayshield-firewall"
+        },
+        {
+          "type": "vcs",
+          "url": "https://github.com/relayshield/relayshield-firewall"
+        },
+        {
+          "type": "distribution",
+          "url": "https://pypi.org/project/relayshield-screen/0.3.0/"
+        }
+      ],
+      "properties": [
+        {
+          "name": "relayshield:runtime-dependencies",
+          "value": "none declared in pyproject.toml (dependencies = [])"
+        },
+        {
+          "name": "relayshield:generation",
+          "value": "manual CycloneDX; syft catalogs 0 packages from a lone wheel"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "9fb5a9d97bd304720b2288b5f980bee91add40f394ba45b57005e1dd03e14500"
+        }
+      ]
+    }
+  },
+  "components": [
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/relayshield-screen@0.3.0",
+      "name": "relayshield-screen",
+      "version": "0.3.0",
+      "purl": "pkg:pypi/relayshield-screen@0.3.0",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "website",
+          "url": "https://github.com/relayshield/relayshield-firewall"
+        },
+        {
+          "type": "vcs",
+          "url": "https://github.com/relayshield/relayshield-firewall"
+        },
+        {
+          "type": "distribution",
+          "url": "https://pypi.org/project/relayshield-screen/0.3.0/"
+        }
+      ],
+      "properties": [
+        {
+          "name": "relayshield:runtime-dependencies",
+          "value": "none declared in pyproject.toml (dependencies = [])"
+        },
+        {
+          "name": "relayshield:generation",
+          "value": "manual CycloneDX; syft catalogs 0 packages from a lone wheel"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "9fb5a9d97bd304720b2288b5f980bee91add40f394ba45b57005e1dd03e14500"
+        }
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "ref": "pkg:pypi/relayshield-screen@0.3.0",
+      "dependsOn": []
+    }
+  ]
+}
